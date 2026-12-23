@@ -48,34 +48,40 @@ tags: [Web, XSS, Blind XSS]
 ### 1. 스크립트 실행 확인
 
 - 블라인드 XSS에서는 입력한 스크립트가 실행됐는지 확인하기 위해 별도의 알림을 남기는 방식인 **콜백(Callback)**을 사용하기도 한다.
-- 다음은 테스트 환경에서 실행 여부만 기록한 가상의 로그다.
+- 아래 예시는 외부 통신 없이 각 동작을 확인할 수 있도록 구성했다. 직접 만든 테스트 페이지에서 실행하면 브라우저 개발자 도구의 콘솔에서 결과를 확인할 수 있다.
 
-~~~text
-[10:00:00] TEST-01  문의 등록
-[10:03:12] TEST-01  상담원 화면에서 문의 조회
-[10:03:12] TEST-01  테스트 스크립트 실행 확인
+~~~javascript
+<script>
+  console.log("TEST-01: 스크립트 실행 확인");
+</script>
 ~~~
 
 #### 1-1) 작동 원리
 
-- 문의가 등록된 시점과 스크립트가 실행된 시점은 다르다. 위 예시에서는 상담원이 문의 내용을 조회한 시점에 실행 기록이 남았다.
-- 문의 조회 기록만으로는 스크립트 실행 여부를 판단할 수 없다. 반대로 실행을 확인하기 위해 사용자의 쿠키나 실제 문의 내용을 수집할 필요도 없다.
+- 브라우저가 스크립트를 실행하면 콘솔에 테스트 문구가 출력된다.
+- 이 기록은 해당 브라우저에서만 확인할 수 있다. 상담원 화면에서 실행됐다면 문의 작성자의 콘솔에는 아무것도 표시되지 않는다.
 
 ---
 
 ### 2. 쿠키 정보 노출
 
-- XSS로 스크립트가 실행되면 현재 페이지에서 JavaScript로 접근할 수 있는 쿠키 값이 노출될 수 있다.
+- XSS가 발생했을 때 브라우저에 저장된 모든 쿠키가 노출될까? 아래는 두 개의 가상 쿠키를 이용해 **HttpOnly** 속성에 따른 차이를 단순화한 예시다.
 
-~~~http
-Set-Cookie: theme=dark; Path=/
-Set-Cookie: session=TEST-01; Path=/; Secure; HttpOnly
+~~~javascript
+<script>
+  const cookies = [
+    { name: "theme", httpOnly: false },
+    { name: "session", httpOnly: true }
+  ];
+  const visible = cookies.filter(item => !item.httpOnly);
+  console.log(visible.map(item => item.name)); // ["theme"]
+</script>
 ~~~
 
 #### 2-1) 작동 원리
 
-- 위 두 쿠키가 같은 HTTPS 사이트에 정상적으로 저장됐다고 가정해 보자. `document.cookie`로 확인할 수 있는 값은 `theme=dark`뿐이다.
-- `session` 쿠키에는 **HttpOnly** 속성이 설정되어 있어 JavaScript로 값을 직접 읽을 수 없다.
+- 위 코드는 실제 쿠키를 읽지 않고 배열에서 `httpOnly`가 거짓인 항목만 추려 이름을 출력한다.
+- 실제 브라우저에서는 쿠키의 도메인과 경로 등 다른 조건이 같더라도 **HttpOnly**가 설정된 세션 쿠키의 값을 `document.cookie`로 직접 읽을 수 없다.
 - 다만 브라우저는 조건에 맞는 요청에 해당 쿠키를 함께 보낸다. 따라서 세션 쿠키 값을 직접 읽을 수 없어도 로그인한 사용자의 권한으로 요청이 처리될 위험은 남아 있다.
 
 ---
@@ -84,14 +90,18 @@ Set-Cookie: session=TEST-01; Path=/; Secure; HttpOnly
 
 - DOM(Document Object Model)은 브라우저가 HTML 문서를 읽고 구성한 객체 구조다. 상담원 페이지에는 문의 작성자가 볼 수 없는 내부 메모가 함께 표시될 수 있다.
 
-~~~html
-<p>문의 번호: TEST-01</p>
-<p>상담원 메모: 담당 부서 확인 중</p>
+~~~javascript
+<script>
+  const memo = document.createElement("p");
+  memo.textContent = "상담원 메모: 담당 부서 확인 중";
+  console.log(memo.textContent);
+</script>
 ~~~
 
 #### 3-1) 작동 원리
 
-- 상담원 페이지에서 실행된 스크립트는 같은 문서의 DOM에 접근할 수 있다. 위 예시에서는 문의 번호와 상담원 메모가 모두 노출될 수 있다.
+- 위 코드에서는 가상의 메모를 담은 문단을 만들고 `textContent`로 그 내용을 읽어 콘솔에 출력한다.
+- 상담원 페이지에서 실행된 스크립트는 같은 문서의 DOM에 접근할 수 있다. 문의 작성자에게 보이지 않는 메모라도 상담원 화면에 표시된다면 노출될 수 있다.
 - 반면 서버에만 저장되어 있고 브라우저에 전달되지 않은 정보까지 DOM을 통해 읽을 수 있는 것은 아니다.
 
 ---
@@ -100,10 +110,22 @@ Set-Cookie: session=TEST-01; Path=/; Secure; HttpOnly
 
 - HTML에는 클릭과 같은 이벤트가 발생했을 때 특정 동작을 수행하는 **이벤트 핸들러(Event Handler)**가 있다.
 
+~~~javascript
+<script>
+  const button = document.createElement("button");
+  button.textContent = "문의 확인";
+  button.addEventListener("click", () => {
+    console.log("TEST-01: 클릭 이벤트 발생");
+  });
+  document.body.append(button);
+</script>
+~~~
+
 #### 4-1) 작동 원리
 
-- 브라우저는 HTML을 해석할 때 일반 텍스트와 이벤트 핸들러 속성값을 서로 다르게 처리한다. 이벤트 핸들러 속성값은 해당 이벤트가 발생했을 때 JavaScript 코드로 실행될 수 있다.
-- 따라서 입력값에서 `<script>` 태그만 제거해도 다른 위치에서 스크립트가 실행될 가능성이 남는다.
+- 위 코드를 테스트 페이지의 `</body>` 바로 앞에 넣으면 ‘문의 확인’ 버튼이 생성된다. 버튼을 클릭할 때마다 등록한 함수가 실행되어 콘솔에 문구가 출력된다.
+- 이 예시에서는 개발자가 직접 이벤트 핸들러를 등록했다. 문제가 되는 경우는 신뢰할 수 없는 입력값을 브라우저가 이벤트 핸들러 코드로 해석할 때다.
+- 따라서 입력값에서 `<script>` 태그만 제거하는 방식으로는 XSS를 충분히 방지할 수 없다.
 
 ---
 
@@ -131,9 +153,3 @@ document.querySelector("#inquiry").textContent = message;
 블라인드 XSS를 점검할 때는 **입력한 데이터가 최종적으로 어디에서, 어떤 방식으로 출력되는지** 확인하는 것이 중요하다. 같은 문의 내용이라도 사용자 페이지와 상담원 페이지에서 각각 다른 코드로 출력할 수 있기 때문이다.
 
 따라서 문의 등록 화면부터 상담원 페이지, 내부 로그 조회 화면까지 입력값이 사용되는 각 화면의 출력 방식을 함께 점검해야 한다.
-
-### 참고 자료
-
-- [PortSwigger – Testing for blind XSS](https://portswigger.net/burp/documentation/desktop/testing-workflow/vulnerabilities/input-validation/xss/testing-for-blind-xss)
-- [MDN – Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
-- [OWASP – Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
