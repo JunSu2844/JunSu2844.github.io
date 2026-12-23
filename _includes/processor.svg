@@ -1,0 +1,71 @@
+<svg class="processor" viewBox="-300 -200 600 400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#427cff"/>
+      <stop offset=".42" stop-color="#1837a3"/>
+      <stop offset=".78" stop-color="#0c2062"/>
+      <stop offset="1" stop-color="#366dff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#93cdff"/>
+      <stop offset=".05" stop-color="#2446cf"/>
+      <stop offset=".47" stop-color="#153795"/>
+      <stop offset=".5" stop-color="#87c9ff"/>
+      <stop offset=".54" stop-color="#4077ff"/>
+      <stop offset=".94" stop-color="#112683"/>
+      <stop offset="1" stop-color="#589aff"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#3175ff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#174cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="mesh" patternUnits="userSpaceOnUse" width="56" height="32">
+      <path d="M0 16 28 0 56 16 28 32Z" stroke="currentColor" stroke-width=".7" fill="none"/>
+    </pattern>
+    <mask id="falloff" style="mask-type:alpha"><ellipse rx="300" ry="200" fill="url(#aura)"/></mask>
+    <filter id="bloom" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <path id="face" d="M-141-4-8-80Q0-84 8-80L141-4Q148 0 141 4L8 80Q0 84-8 80L-141 4Q-148 0-141-4Z"/>
+    <g id="plate" stroke-linejoin="round">
+      <path d="M-144 0v14l136 78q8 5 16 0l136-78V0Z" fill="url(#edge)" stroke="#5c91ff"/>
+      <use href="#face" fill="url(#glass)" stroke="#9ccaff" stroke-width="1.4"/>
+      <use href="#face" transform="scale(.9)" fill="none" stroke="#80afff" opacity=".55"/>
+    </g>
+    <g id="traces" stroke="currentColor" fill="none" stroke-width="1.4">
+      <path d="M62 24 180-44h44l58-33M81 36 204-34h38M94 47l93-53h38l36-20M115 55l65-37h26l57 33M89 78l80-46 67 38M66 97l79-45 99 57M45 119l60-34 94 54"/>
+      <g fill="currentColor">
+        <circle cx="242" cy="-34" r="3"/><circle cx="261" cy="-26" r="2"/>
+        <circle cx="236" cy="70" r="3"/><circle cx="199" cy="139" r="2"/>
+        <circle cx="180" cy="-44" r="2"/><circle cx="180" cy="18" r="2"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse rx="285" ry="194" fill="url(#aura)"/>
+  <g color="var(--accent)" mask="url(#falloff)">
+    <rect x="-300" y="-200" width="600" height="400" fill="url(#mesh)" opacity=".5"/>
+    <use href="#traces"/><use href="#traces" transform="scale(-1 1)"/>
+    <use href="#traces" transform="translate(0 26) scale(1 -1)"/>
+    <use href="#traces" transform="translate(0 26) scale(-1 -1)"/>
+  </g>
+  <g transform="translate(0 65)">
+    <use href="#plate" opacity=".82"/>
+    <use href="#face" transform="scale(.8)" fill="#337aff" filter="url(#bloom)"/>
+  </g>
+  <g transform="translate(0 16)">
+    <use href="#plate" opacity=".87"/>
+    <use href="#face" fill="none" stroke="#46aaff" stroke-width="5" filter="url(#bloom)"/>
+    <use href="#face" fill="none" stroke="#a5e5ff" stroke-width="1.5"/>
+    <use href="#face" transform="scale(.78)" fill="url(#mesh)" color="#91dcff"/>
+  </g>
+  <g transform="translate(0 -48)">
+    <use href="#plate"/>
+    <use href="#face" transform="scale(.83)" fill="#091946" opacity=".55"/>
+    <path d="M-123 10 0-60 123 10" fill="none" stroke="#5586ff" opacity=".45"/>
+    <g transform="matrix(4 -2.28 4 2.28 -112 9)" fill="none" stroke-linejoin="miter">
+      <path id="mark" d="M2 18 8 6h6l-6 12h6l6-12h6l-6 12h6l4-8"/>
+      <use href="#mark" stroke="#396bff" stroke-width="4"/>
+      <use href="#mark" stroke="#e0f5ff" stroke-width="2.6"/>
+    </g>
+  </g>
+</svg>

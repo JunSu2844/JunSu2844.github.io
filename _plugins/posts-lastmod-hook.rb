@@ -1,14 +1,10 @@
-#!/usr/bin/env ruby
-#
-# Check for changed posts
+# frozen_string_literal: true
 
+# Only published posts with multiple commits need a separate modification date.
 Jekyll::Hooks.register :posts, :post_init do |post|
+  root = post.site.source
+  next unless File.exist?(File.join(root, ".git"))
 
-  commit_num = `git rev-list --count HEAD "#{ post.path }"`
-
-  if commit_num.to_i > 1
-    lastmod_date = `git log -1 --pretty="%ad" --date=iso "#{ post.path }"`
-    post.data['last_modified_at'] = lastmod_date
-  end
-
+  dates = IO.popen(["git", "-C", root, "log", "-2", "--format=%aI", "--", post.relative_path], &:readlines)
+  post.data["last_modified_at"] ||= dates.first.strip if dates.size == 2
 end

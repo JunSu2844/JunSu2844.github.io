@@ -1,0 +1,7 @@
+{% if include.tags.size > 0 %}
+  <div class="topics">
+    {% for tag in include.tags %}
+      <a href="{{ '/tags/' | relative_url }}{{ tag | slugify }}/">#{{ tag | escape }}</a>
+    {% endfor %}
+  </div>
+{% endif %}

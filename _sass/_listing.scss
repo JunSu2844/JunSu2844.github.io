@@ -1,0 +1,44 @@
+.index-title { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 36px }
+.index-title .back { flex: none; font-size: 14px }
+.tag-list { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; list-style: none }
+.tag-list li { max-width: 100% }
+.tag-list a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  line-height: 1.5;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 12px;
+}
+.tag-list small { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums }
+.tag-list a:is(:hover, :focus-visible) { border-color: var(--accent); background: var(--panel) }
+.article-link { position: relative }
+.article-link h2 a::after { content: ""; position: absolute; inset: 0 }
+.article-link .topics a { position: relative }
+.articles { border-top: 1px solid var(--line); list-style: none; margin: 0; padding: 0 }
+.article-link {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 20px;
+  align-items: baseline;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.article-link time { font: 15px Consolas, monospace }
+.article-link h2 { font-size: 21px; line-height: 1.5; letter-spacing: -.025em }
+.article-link > span { font-size: 21px; color: var(--accent) }
+.article-link .topics { margin-top: 9px }
+.paging { margin: 30px 0 }
+@media (max-width: 700px) {
+  .index-title { margin-bottom: 24px; align-items: center }
+  .tag-list { gap: 10px }
+  .tag-list a { padding: 9px 12px }
+  .article-link .topics { margin-top: 4px }
+  .article-link h2 { text-wrap: balance }
+  .index-title h1 { font-size: 42px }
+  .article-link { grid-template-columns: 1fr auto; gap: 8px; padding: 22px 0 }
+  .article-link time { grid-column: 1 / -1 }
+  .article-link h2 { font-size: 18px }
+}

@@ -2,8 +2,13 @@
 
 source "https://rubygems.org"
 
-gemspec
+gem "jekyll", "~> 4.3"
+gem "jekyll-paginate", "~> 1.1"
+gem "jekyll-seo-tag", "~> 2.8"
+gem "jekyll-archives", "~> 2.2"
+gem "jekyll-sitemap", "~> 1.4"
 
+gem "nokogiri", "~> 1.16", group: :test
 gem "html-proofer", "~> 5.0", group: :test
 
 platforms :mingw, :x64_mingw, :mswin, :jruby do

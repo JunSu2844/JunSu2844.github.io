@@ -1,0 +1,32 @@
+---
+layout: portfolio
+---
+{% assign articles = page.posts | default: paginator.posts | where_exp: 'item', 'item.hidden != true' %}
+<div class="index-title">
+  {% if page.posts %}
+    <h1>{% if page.layout == 'tag' %}#{% endif %}{{ page.title | escape }}</h1>
+    <a class="back" href="{{ '/blog/' | relative_url }}">← 전체 글</a>
+  {% else %}
+    <h1>Blog<span>.</span></h1>
+  {% endif %}
+</div>
+<ul class="articles">
+  {% for item in articles %}
+    <li class="article-link">
+      <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time>
+      <div>
+        <h2><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h2>
+        {% if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
+        {% include article-tags.html tags=item.tags %}
+      </div>
+      <span aria-hidden="true">→</span>
+    </li>
+  {% endfor %}
+</ul>
+{% if paginator.total_pages > 1 %}
+<nav class="paging" aria-label="페이지 이동">
+  {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">← 이전</a>{% endif %}
+  <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
+  {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">다음 →</a>{% endif %}
+</nav>
+{% endif %}

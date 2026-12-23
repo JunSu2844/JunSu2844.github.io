@@ -1,0 +1,16 @@
+.journal {
+  --panel: color-mix(in srgb, var(--ink) 4%, var(--bg));
+  --text: color-mix(in srgb, var(--ink) 78%, var(--muted));
+  width: min(100%, 820px);
+  margin: 64px auto;
+}
+.topics, .byline, .credits { font-size: 14px; color: var(--muted) }
+.topics, .byline { display: flex; gap: 6px 16px; flex-wrap: wrap }
+.back { color: var(--accent); font-weight: 600; font-size: 15px }
+.back:hover { text-decoration: underline }
+@media (max-width: 700px) {
+  .journal { margin: 32px auto }
+  .journal .back { display: inline-flex; align-items: center; min-height: 40px }
+  .topics { gap: 0 14px }
+  .topics a { padding: 5px 0 }
+}

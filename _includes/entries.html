@@ -1,0 +1,11 @@
+<ul class="entries">
+  {% for post in include.entries %}
+    {% unless post.hidden %}
+      <li><a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+        <strong>{{ post.title | escape }}</strong>
+        <span aria-hidden="true">↗</span>
+      </a></li>
+    {% endunless %}
+  {% endfor %}
+</ul>

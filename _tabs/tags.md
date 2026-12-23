@@ -1,5 +1,9 @@
 ---
+permalink: /tags/
+description: HRZN의 보안 기술 글을 주제별 태그로 찾아보세요.
+seo:
+  type: CollectionPage
+
 layout: tags
-icon: fas fa-tags
-order: 2
+title: Tag
 ---

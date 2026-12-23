@@ -1,22 +1,20 @@
 ---
-layout: page
-# All the Tags of posts.
+layout: portfolio
 ---
-
-<div id="tags" class="d-flex flex-wrap mx-xl-2">
-  {% assign tags = '' | split: '' %}
-  {% for t in site.tags %}
-    {% assign tags = tags | push: t[0] %}
-  {% endfor %}
-
-  {% assign sorted_tags = tags | sort_natural %}
-
-  {% for t in sorted_tags %}
-    <div>
-      <a class="tag" href="{{ t | slugify | url_encode | prepend: '/tags/' | append: '/' | relative_url }}">
-        {{ t -}}
-        <span class="text-muted">{{ site.tags[t].size }}</span>
-      </a>
-    </div>
-  {% endfor %}
+<div class="index-title">
+  <h1>Tag<span>.</span></h1>
+  <a class="back" href="{{ '/blog/' | relative_url }}">← Blog</a>
 </div>
+<ul class="tag-list">
+  {% assign groups = site.tags | sort %}
+  {% for group in groups %}
+    {% assign posts = group[1] | where_exp: 'item', 'item.hidden != true' %}
+    {% if posts.size > 0 %}
+      <li>
+        <a href="{{ '/tags/' | relative_url }}{{ group[0] | slugify }}/">
+          {{ group[0] | escape }} <small>{{ posts.size }}</small>
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>

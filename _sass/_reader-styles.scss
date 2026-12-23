@@ -1,0 +1,104 @@
+.journal:has(.reader) { width: 100% }
+.reader { --measure: 760px }
+.mast, .article-end { max-width: var(--measure) }
+.mast h1 {
+  margin: 22px 0 20px;
+  font-size: clamp(28px, 3vw, 39px);
+  letter-spacing: -.04em;
+  line-height: 1.36;
+  text-wrap: balance;
+}
+.byline { align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--line) }
+.byline a:first-child { color: var(--ink); font-weight: bold }
+.reading { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(170px, 1fr); gap: 6% }
+.outline {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: 42px;
+  margin-top: 44px;
+  align-self: start;
+  max-height: calc(100vh - 84px);
+  overflow: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+.outline summary { color: var(--ink); font-weight: bold; cursor: pointer }
+.outline ol { list-style: none; padding: 0; margin: 16px 0 24px }
+.outline li a { display: block; border-left: 2px solid var(--line); padding: 7px 12px }
+.outline [aria-current] { border-color: var(--accent); color: var(--accent); text-decoration: none }
+.prose {
+  grid-column: 1;
+  min-width: 0;
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.prose p { color: inherit; margin: 1.2em 0 }
+.prose :is(h1,h2,h3,h4,strong) { color: var(--ink) }
+.prose :is(h1,h2,h3,h4) { scroll-margin-top: 32px; line-height: 1.45; letter-spacing: -.025em }
+.prose :is(h1,h2) { font-size: 1.5em; margin: 2em 0 .7em }
+.prose h3 { font-size: 1.2em; margin: 1.8em 0 .6em }
+.prose h4 { margin: 1.5em 0 .5em }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
+.prose img { max-width: 100%; height: auto; border-radius: 6px }
+.prose :is(ol,ul) { padding-left: 1.45em }
+.prose li::marker { color: var(--accent) }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0 }
+.prose blockquote { margin: 24px 0; border-left: 3px solid var(--accent); padding: 1px 20px; background: var(--panel) }
+.prose table:not(.rouge-table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: .94em }
+.prose table:not(.rouge-table) :is(td,th) { min-width: 8em; padding: 10px 16px; border: 1px solid var(--line) }
+.prose th { background: var(--panel); text-align: left }
+.prose :is(pre,code) { font-family: Consolas, monospace; letter-spacing: normal }
+.prose :not(pre) > code { font-size: .92em; color: var(--accent); background: var(--panel); padding: 2px 5px; border-radius: 4px }
+.prose div.highlighter-rouge {
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.journal button { border-radius: 5px; padding: 6px 10px; font-size: 13px }
+.code-bar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 7px 14px; font: 14px Consolas, monospace; color: var(--muted) }
+.prose pre { overflow: auto; margin: 0; padding: 16px; font-size: 14px; line-height: 1.75 }
+.rouge-table { border-spacing: 0 }
+.rouge-table pre { padding: 0 }
+.rouge-gutter { padding-right: 16px; color: var(--muted); user-select: none }
+.highlight :is(.k,.kd,.kn,.nt,.nf) { color: var(--accent) }
+.highlight :is(.s,.s1,.s2,.sb,.mi) { color: #6adbc3 }
+[data-theme="light"] .highlight :is(.s,.s1,.s2,.sb,.mi) { color: #096953 }
+.highlight :is(.c,.c1,.cm) { color: var(--muted) }
+.article-end { margin-top: 44px }
+.credits { margin: 16px 0 28px }
+.neighbors { border-block: 1px solid var(--line); padding: 24px 0; margin-bottom: 24px }
+.neighbors a { max-width: 48%; color: var(--ink) }
+.neighbors a:hover { color: var(--accent) }
+.neighbors small { display: block; color: var(--muted); margin-bottom: 6px }
+.next { margin-left: auto; text-align: right }
+@media (max-width: 980px) {
+  .journal:has(.reader) { max-width: var(--measure, 760px) }
+  .reading { display: block }
+  .outline { position: static; max-height: none; margin: 22px 0; background: var(--panel); padding: 14px 18px; border-radius: 6px }
+  .outline > a { display: none }
+  .outline ol { margin-bottom: 0 }
+}
+@media (max-width: 700px) {
+  .prose :is(h2,h3,h4), .neighbors a { text-wrap: balance }
+  .mast h1 { margin: 12px 0 16px; font-size: clamp(24px, 7vw, 30px) }
+  .byline { padding-bottom: 18px }
+  .outline { padding: 0 14px; margin: 18px 0 }
+  .outline summary, .outline li a { padding-block: 11px }
+  .outline ol { margin: 0; padding-bottom: 12px }
+  .journal button { min-height: 38px; padding-inline: 14px }
+  .prose ul, .prose ol { padding-left: 1.2em }
+  .prose pre.highlight { padding: 12px }
+  .prose table:not(.rouge-table) :is(td,th) { min-width: 6em; padding: 8px 10px }
+  .prose table:not(.rouge-table) :is(td,th):first-child { min-width: 4em }
+  .prose h2:first-child { margin-top: 24px }
+  .prose { font-size: 16px }
+  .prose h2 { font-size: 1.3em; margin-top: 1.6em }
+  .neighbors { flex-direction: column; align-items: stretch }
+  .neighbors a { max-width: 100% }
+}
+
+.outline:has(ol:empty) { visibility: hidden }

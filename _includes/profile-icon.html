@@ -1,0 +1,28 @@
+<svg class="symbol" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% case include.name %}
+    {% when 'web' %}
+      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/>
+    {% when 'mobile' %}
+      <rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5h4m-3 14h2"/>
+    {% when 'system' %}
+      <rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>
+    {% when 'red' %}
+      <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>
+    {% when 'research' %}
+      <circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M7 10h6m-3-3v6"/>
+    {% when 'python' %}
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 7V4Q6 1 12 1t6 3v5q0 2-2 2H9q-4 0-4 4v2H4Q1 17 1 12t3-5h9V6H6ZM8 3h2v2H8ZM18 17v3q0 3-6 3t-6-3v-5q0-3 3-3h7q3 0 3-3V7h1q3 0 3 5t-3 5h-9v1h7ZM14 19h2v2h-2Z"/>
+    {% when 'c' %}
+      <path stroke-width="5" d="M19 6a8.5 8.5 0 1 0 0 12"/>
+    {% when 'burp' %}
+      <path stroke-width="2.5" d="M12 1v6h5l-7 7H6l4-4h8l-6 6v7"/>
+    {% when 'git' %}
+      <path fill="currentColor" stroke="none" d="M12 0 24 12 12 24 0 12Z"/><g stroke="var(--badge)"><path d="m7 5 10 10m-6-6v9"/><circle cx="11" cy="9" r="1.4"/><circle cx="11" cy="17" r="1.4"/><circle cx="17" cy="15" r="1.4"/></g>
+    {% when 'mail' %}
+      <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>
+    {% when 'github' %}
+      <path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.5 21.4v-3c-3.2.7-3.9-1.4-3.9-1.4-.7-1.7-2.1-1.9-1.6-2.3 1.7-.4 2.5 1.6 2.5 1.6.9 1.3 2.3.9 3.1.6.1-.8.4-1.3.8-1.6C5 15.8 4 13.8 4 10.7c0-1.4.5-2.5 1.4-3.4-.4-1-.2-2.5.1-3.3 1.4 0 2.8.8 3.7 1.4a13 13 0 0 1 5.6 0C16 4.6 17.3 4 18.5 4c.4 1 .5 2.3.1 3.3.9.9 1.4 2 1.4 3.4 0 3.1-1 5.1-5.4 5.6.6.5.9 1.4.9 2.4v3.7A11 11 0 0 0 12 1"/>
+    {% when 'linkedin' %}
+      <rect x="2" y="2" width="20" height="20" rx="3" fill="#1969bf" stroke="none"/><path stroke="white" stroke-width="2.6" d="M7 11v7m0-11v.1M12 11v7m0-4a3 3 0 0 1 6 0v4"/>
+  {% endcase %}
+</svg>
