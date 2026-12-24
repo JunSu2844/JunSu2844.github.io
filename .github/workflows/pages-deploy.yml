@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -49,6 +50,20 @@ jobs:
           bundle exec htmlproofer _site \
             --disable-external \
             --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+      # Branch-based Pages also publishes the raw source. Finish after that run.
+      - name: Wait for the default Pages deployment if present
+        if: github.event_name == 'push'
+        timeout-minutes: 6
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..60}; do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed") | .status')
+            if [ -z "$status" ]; then break; fi
+            sleep 5
+          done
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
