@@ -1,0 +1,55 @@
+# About에 공개할 항목만 각 줄 맨 앞의 #과 공백 하나를 지우고 실제 내용으로 교체하세요.
+# 새 섹션은 제목(projects: 등)도 함께 활성화합니다. 날짜는 따옴표로 감싸고 최신순으로 적습니다.
+# research의 kind는 CVE, Report, Research 중 하나입니다. url은 생략할 수 있습니다.
+# research:
+#   - kind: CVE
+#     title: 문서 관리 시스템의 첨부 파일 권한 검증 누락
+#     month: "2026.06"
+#     meta: CVE-2026-XXXX · Web · Patched
+#   - kind: Report
+#     title: 회원 탈퇴 후 모바일 앱 세션 유지
+#     month: "2026.04"
+#     meta: Android · A사 · Verified
+#   - kind: Research
+#     title: 멀티테넌트 환경의 조직 간 접근 제어 분석
+#     month: "2026.02"
+#     meta: Web Security · Seminar
+#   - kind: CVE
+#     title: 백업 관리 도구의 파일 경로 검증 오류
+#     month: "2025.12"
+#     meta: CVE-2025-XXXX · Desktop · Published
+#   - kind: Report
+#     title: 모바일 진단 로그의 사용자 식별 정보 노출
+#     month: "2025.10"
+#     meta: iOS · B사 · Submitted
+# projects:
+#   - kind: OPEN SOURCE
+#     name: Header Diff
+#     description: 배포 전후의 HTTP 응답 헤더를 비교하고, 보안 정책이 바뀐 경로를 보고서로 출력하는 도구를 개발했습니다.
+#     tools: Python · CLI
+#   - kind: RESEARCH PROJECT
+#     name: Android 권한 변화 분석
+#     description: 동일한 앱의 버전별 권한 요청을 비교하고, 기능 변경과 권한 추가가 일치하는지 분석했습니다.
+#     tools: Android · 분석 보고서
+
+# experience:
+#   - role: Penetration Tester
+#     company: A사
+#     period: 2025.07 – 현재
+#     tasks:
+#       - 웹·모바일 애플리케이션의 인증 흐름과 사용자 권한별 접근 제어 검증
+#       - 취약점의 발생 조건과 영향 범위 분석, 조치 방안 제안 및 패치 검증
+#   - role: Security Consultant
+#     company: B사
+#     period: 2023.03 – 2025.01
+#     tasks:
+#       - 웹 서비스와 서버 보안 설정 점검 및 취약점 진단
+#       - 위험도에 따른 개선 우선순위 수립 및 진단 결과 보고서 작성
+
+# certifications:
+#   - name: OSCP
+#     issuer: OffSec · Penetration Testing
+#     month: "2026.06"
+#   - name: 정보보안기사
+#     issuer: 한국방송통신전파진흥원
+#     month: "2025.09"

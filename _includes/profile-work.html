@@ -1,0 +1,76 @@
+{% assign profile = site.data.profile %}
+{% assign papers = profile.research %}
+{% if papers.size > 0 %}
+<section class="vr">
+  <h2 id="research">Vulnerability Research</h2>
+  {% assign groups = papers | map: 'kind' | uniq %}
+  {% if groups.size > 1 %}
+  <div class="filters" role="group" aria-label="연구 유형">
+    <button type="button" aria-controls="research-list" data-filter="All" aria-pressed="true">All <small>{{ papers.size }}</small></button>
+    {% assign types = 'CVE,Report,Research' | split: ',' %}
+    {% for type in types %}
+      {% assign count = papers | where: "kind", type | size %}
+      {% if count > 0 %}
+      <button type="button" aria-controls="research-list" data-filter="{{ type }}" aria-pressed="false">{{ type | replace: 'Report', 'Reports' }} <small>{{ count }}</small></button>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <script defer src="{{ '/assets/js/profile.js' | relative_url }}"></script>
+  {% endif %}
+  <ul id="research-list" aria-live="polite">
+    {% for entry in papers %}
+    <li data-kind="{{ entry.kind | escape }}">
+      <div class="kind">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {% case entry.kind %}
+          {% when 'CVE' %}<path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM12 8v5m0 3v.5"/>
+          {% when 'Report' %}<path d="M2 5h20v14H2ZM3 6l9 7 9-7"/>
+          {% else %}<path d="M5 2h10l4 4v16H5ZM14 2v5h5M9 12h6m-6 4h5"/>
+          {% endcase %}
+        </svg>{{ entry.kind | escape }}
+      </div>
+      <h3>{% if entry.url %}<a href="{{ entry.url | relative_url | escape }}">{{ entry.title | escape }} <span aria-hidden="true">↗</span></a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
+      <time datetime="{{ entry.month | replace: '.', '-' }}">{{ entry.month }}</time>
+      <div class="meta">{{ entry.meta | escape }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if profile.projects.size > 0 %}
+<section>
+  <h2 id="projects">Projects</h2>
+  <div class="cards">
+    {% for project in profile.projects %}
+    <article class="project">
+      <div class="kind">{{ project.kind | escape }}</div>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true">
+        {% if project.kind == 'OPEN SOURCE' %}
+        <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M7 6h1m0 7-2 2 2 2m4 0h4"/>
+        {% else %}
+        <rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2M9 10l2 2 4-4"/>
+        {% endif %}
+      </svg>{{ project.name | escape }}</h3>
+      <p>{{ project.description | escape }}</p>
+      <small>{{ project.tools | escape }}</small>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if profile.experience.size > 0 %}
+<section class="careers">
+  <h2 id="experience">Experience</h2>
+  <ol class="training">
+    {% for job in profile.experience %}
+    <li>
+      <h3>{{ job.role | escape }} <span>{{ job.company | escape }}</span></h3>
+      <div>{{ job.period | escape }}</div>
+      <ul>{% for task in job.tasks %}<li>{{ task | escape }}</li>{% endfor %}</ul>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}

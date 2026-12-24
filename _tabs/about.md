@@ -9,36 +9,12 @@ title: About
 
 <div class="bio">
   <h1>안녕하세요, <strong>HRZN</strong>입니다.</h1>
-  <p>주요 관심 분야는 <span>Penetration Testing,</span> <span>Red Team Operations,</span> <span>Vulnerability Research입니다.</span><br>이 블로그에는 취약점 분석 사례와 보안 연구 결과를 기록합니다.</p>
+  <p>웹·모바일 애플리케이션을 대상으로 모의해킹과 취약점 분석을 수행합니다.<br> 주요 관심 분야는 <span>Penetration Testing</span>, <span>Red Teaming</span>, <span>Vulnerability Research</span>입니다.<br> 이 블로그에는 취약점 분석 사례와 보안 연구 결과를 기록합니다.</p>
 </div>
+<figure class="landscape" aria-hidden="true">{% include hrzn-horizon.svg %}</figure>
 
-## Skills & Interests
-
-<table class="skills" aria-label="Skills & Interests">
-  <thead><tr><th scope="col">Category</th><th scope="col">Tech Stack</th></tr></thead>
-  <tbody>
-    <tr>
-      <th scope="row">Domains</th>
-      <td><ul>
-        <li class="web">{% include profile-icon.html name="web" %}Web Hacking</li>
-        <li class="mobile">{% include profile-icon.html name="mobile" %}Mobile Security</li>
-        <li class="system">{% include profile-icon.html name="system" %}System Hacking</li>
-        <li class="red">{% include profile-icon.html name="red" %}Red Team</li>
-        <li class="research">{% include profile-icon.html name="research" %}Vulnerability Research</li>
-      </ul></td>
-    </tr>
-    <tr>
-      <th scope="row">Tools</th>
-      <td><ul>
-        <li class="python">{% include profile-icon.html name="python" %}Python</li>
-        <li class="c">{% include profile-icon.html name="c" %}C</li>
-        <li class="burp">{% include profile-icon.html name="burp" %}Burp Suite</li>
-        <li class="frida">Frida</li>
-        <li class="git">{% include profile-icon.html name="git" %}Git</li>
-      </ul></td>
-    </tr>
-  </tbody>
-</table>
+{% comment %}연구, 프로젝트, 경력, 자격증은 _data/profile.yml의 주석 예시를 참고하세요.{% endcomment %}
+{% include profile-work.html %}
 
 ## Training
 
@@ -55,6 +31,46 @@ title: About
   </li>
 </ol>
 
+{% if site.data.profile.certifications.size > 0 %}
+## Certifications
+
+{% for cert in site.data.profile.certifications %}
+<div class="item">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="7"/><path d="M8 15l-1 7 5-3 5 3-1-7M9 9l2 2 4-4"/></svg>
+  <div><strong>{{ cert.name | escape }}</strong><p>{{ cert.issuer | escape }}</p></div>
+  <time>{{ cert.month | escape }}</time>
+</div>
+{% endfor %}
+{% endif %}
+
+## Skills & Interests
+
+<table class="skills" aria-label="Skills & Interests">
+  <thead><tr><th scope="col">Category</th><th scope="col">Tech Stack</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">Domains</th>
+      <td><ul>
+        <li class="web">{% include profile-icon.html name="web" %}Web Hacking</li>
+        <li class="mobile">{% include profile-icon.html name="mobile" %}Mobile Security</li>
+        <li class="system">{% include profile-icon.html name="system" %}System Hacking</li>
+        <li class="red">{% include profile-icon.html name="red" %}Red Teaming</li>
+        <li class="research">{% include profile-icon.html name="research" %}Vulnerability Research</li>
+      </ul></td>
+    </tr>
+    <tr>
+      <th scope="row">Tools</th>
+      <td><ul>
+        <li class="python">{% include profile-icon.html name="python" %}Python</li>
+        <li class="c">{% include profile-icon.html name="c" %}C</li>
+        <li class="burp">{% include profile-icon.html name="burp" %}Burp Suite</li>
+        <li class="frida">Frida</li>
+        <li class="git">{% include profile-icon.html name="git" %}Git</li>
+      </ul></td>
+    </tr>
+  </tbody>
+</table>
+
 ## Contact
 
 <div class="contact">
@@ -62,54 +78,3 @@ title: About
   <a href="https://github.com/{{ site.github.username }}">{% include profile-icon.html name="github" %}GitHub</a>
   <a href="https://www.linkedin.com/in/junsu-bok-600219134/">{% include profile-icon.html name="linkedin" %}LinkedIn</a>
 </div>
-
-{% comment %}
-
----
-
-## 💼 Career
-
-* **Company Name** (YYYY.MM ~ Present)
-  * **Role:** Security Consultant / Penetration Tester
-  * **Description:** 웹/모바일 애플리케이션 취약점 진단 및 인프라 보안 진단 수행
-
-<br>
-
----
-
-## 💻 Projects
-
-* **Project Name** (YYYY.MM ~ YYYY.MM)
-  * **Description:** 프로젝트에 대한 간단한 설명 (예: 악성코드 분석 자동화 도구 개발)
-  * **Tech Stack:** Python, Flask, Docker
-  * **Link:** [GitHub Repository](https://github.com/...)
-
-<br>
-
-{% endcomment %}
-
-{% comment %}
-
----
-
-## 🏆 Achievements & CVE
-
-### CTF & Awards
-
-| Date | Event / Description |
-| :--- | :--- |
-| **202X.XX** | 대회명(CTF Name) **본선 진출 / 수상 내역** |
-| **202X.XX** | 버그바운티 플랫폼(Bug Bounty Platform) **Hall of Fame** |
-
-<br>
-
-### CVE
-
-| CVE ID | Vulnerability Description |
-| :--- | :--- |
-| **CVE-202X-XXXX** | 취약점 대상 및 설명 (Description of the vulnerability) |
-| **CVE-202X-XXXX** | 취약점 대상 및 설명 |
-
-<br>
-
-{% endcomment %}
